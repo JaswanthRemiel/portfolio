@@ -2,7 +2,8 @@ import Image from "next/image";
 import Garden from "@/components/Garden";
 import ProjectVideo from "@/components/ProjectVideo";
 import Tabs from "@/components/Tabs";
-import { getContent, type Content } from "@/lib/data";
+import type { Content } from "@/lib/data";
+import { content } from "@/lib/content";
 
 function Ext({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   return (
@@ -173,7 +174,7 @@ function Certifications({ certifications }: Pick<Content, "certifications">) {
 }
 
 export default function Home() {
-  const { profile, bio, projects, experience, posts, research, certifications } = getContent();
+  const { profile, bio, projects, experience, posts, research, certifications } = content();
 
   return (
     <div className="page">

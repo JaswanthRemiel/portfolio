@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "content": "node scripts/content.mts",
+    "predev": "npm run content",
+    "prebuild": "npm run content",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

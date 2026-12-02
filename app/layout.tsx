@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { getContent } from "@/lib/data";
+import { content } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const { profile } = getContent();
+const { profile } = content();
 
 export const metadata: Metadata = {
   title: profile.title,
