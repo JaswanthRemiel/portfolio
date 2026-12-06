@@ -40,6 +40,23 @@ projects:
     image: "/projects/lazyfill.jpg"
     video: "/videos/lazyfill.mp4"
 
+  - title: "remicache"
+    href: "https://github.com/jaswanthremiel/remicache"
+    dates: "November 2026 - Present"
+    active: true
+    description: "Know when it's safe to reuse an LLM answer. A safety checker for semantic caches that tells you whether a cached response still fits a new prompt, so near-matches don't turn into wrong answers."
+    technologies:
+      - "TypeScript"
+    links:
+      - type: "Demo"
+        href: "https://remicache.remiel.in"
+        icon: "Globe"
+      - type: "Source"
+        href: "https://github.com/jaswanthremiel/remicache"
+        icon: "Github"
+    image: "/projects/remicache.jpg"
+    video: "/videos/remicache.mp4"
+
   - title: "remimem"
     href: "https://github.com/jaswanthremiel/remimem"
     dates: "November 2026 - Present"
