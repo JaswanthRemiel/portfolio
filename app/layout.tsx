@@ -10,6 +10,10 @@ const { profile } = content();
 export const metadata: Metadata = {
   title: profile.title,
   description: profile.description,
+  // shortcut: assumes the site lives at remiel.in; change if it moves
+  metadataBase: new URL("https://remiel.in"),
+  openGraph: { title: profile.title, description: profile.description, type: "website" },
+  twitter: { card: "summary_large_image", title: profile.title, description: profile.description },
 };
 
 export const viewport: Viewport = {
