@@ -2,6 +2,7 @@ import Image from "next/image";
 import Garden from "@/components/Garden";
 import ProjectVideo from "@/components/ProjectVideo";
 import Tabs from "@/components/Tabs";
+import ThemeToggle from "@/components/ThemeToggle";
 import type { Content } from "@/lib/data";
 import { content } from "@/lib/content";
 
@@ -178,6 +179,7 @@ export default function Home() {
 
   return (
     <div className="page">
+      <ThemeToggle />
       <main>
         <div className="intro">
           <h1>{profile.name}</h1>

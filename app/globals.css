@@ -8,6 +8,12 @@
   --tile: rgba(255, 255, 255, 0.045);
   --tile-hover: rgba(255, 255, 255, 0.08);
   --grain: 0.2;
+  --flowers: url("/garden/flowers.webp");
+}
+
+[data-theme="winter"] {
+  --bg: #1b3a5c;
+  --flowers: url("/garden/flowers-winter.webp");
 }
 
 * {
@@ -645,7 +651,7 @@ a:hover .arrow,
 .flower,
 .soil {
   position: absolute;
-  background-image: url("/garden/flowers.webp");
+  background-image: var(--flowers);
   background-repeat: no-repeat;
   background-size: 5059px 300px;
 }
@@ -664,7 +670,78 @@ a:hover .arrow,
   }
 }
 
+/* ---------- Winter theme ---------- */
+
+/* Two sheets of snow: small flakes behind the text, a few larger ones in front.
+   Every tile is 800px tall and falls exactly 800px, so the loop has no seam; the
+   uneven widths keep the flakes from lining up in a grid. */
+[data-theme="winter"] body::after,
+[data-theme="winter"]::after {
+  content: "";
+  position: fixed;
+  inset: -800px 0 0;
+  pointer-events: none;
+  animation: snow 40s linear infinite;
+}
+
+[data-theme="winter"] body::after {
+  z-index: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 30px 60px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 210px 130px, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 340px 220px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 120px 310px, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 270px 420px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 60px 510px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 370px 590px, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 170px 700px, #fff 1px, transparent 2px);
+  background-size: 390px 800px, 530px 800px, 610px 800px, 470px 800px, 710px 800px, 430px 800px, 670px 800px, 570px 800px;
+}
+
+[data-theme="winter"]::after {
+  z-index: 4;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle at 90px 170px, #fff 2px, transparent 3.5px),
+    radial-gradient(circle at 310px 380px, #fff 2.5px, transparent 4px),
+    radial-gradient(circle at 180px 640px, #fff 2px, transparent 3.5px);
+  background-size: 630px 800px, 890px 800px, 740px 800px;
+  animation-duration: 22s;
+}
+
+@keyframes snow {
+  to {
+    transform: translateY(800px);
+  }
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 18px;
+  right: 64px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+}
+
+[data-theme="winter"] .to-winter,
+:root:not([data-theme="winter"]) .to-spring {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-theme="winter"] body::after,
+  [data-theme="winter"]::after,
   .sway,
   .panel:not([hidden]) {
     animation: none;
@@ -676,6 +753,12 @@ a:hover .arrow,
 @media (max-width: 720px) {
   main {
     padding: 36px 20px 0;
+  }
+
+  /* level with the name */
+  .theme-toggle {
+    top: 32px;
+    right: 20px;
   }
 
   .intro,

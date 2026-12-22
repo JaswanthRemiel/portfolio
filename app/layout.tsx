@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1652d8",
+  themeColor: "#1b3a5c",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} data-theme="winter" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
