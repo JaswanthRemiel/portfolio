@@ -1,7 +1,7 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { content } from "@/lib/content";
+// A stretch of flowers-winter.webp, as PNG because ImageResponse can't draw WebP (see scripts/content.mts).
+import garden from "@/lib/og-garden.json";
 
 const { profile } = content();
 
@@ -9,10 +9,7 @@ export const alt = profile.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Drawn once at build time, so reading a file is fine even though Workers have no filesystem.
-export default async function Image() {
-  // A stretch of public/garden/flowers-winter.webp, as PNG because ImageResponse can't draw WebP.
-  const garden = await readFile(join(process.cwd(), "app/og-garden.png"), "base64");
+export default function Image() {
   return new ImageResponse(
     (
       <div

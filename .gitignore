@@ -51,3 +51,4 @@ next-env.d.ts
 
 # generated from details.md by scripts/content.mts
 /lib/content.json
+/lib/og-garden.json
