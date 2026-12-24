@@ -20,6 +20,24 @@ profile:
 
 # The first project is shown large, as the lead; the rest sit in a row below it.
 projects:
+  - title: "snipkoi"
+    href: "https://snipkoi.remiel.in"
+    dates: "December 2026 - Present"
+    active: true
+    description: "A Mac menu bar app that keeps everything you copy, snips and marks up any part of your screen, grabs the text in it, and turns recordings into finished videos. Written in Swift, and your clips never leave your Mac."
+    technologies:
+      - "Swift"
+      - "SwiftUI"
+      - "ScreenCaptureKit"
+      - "Core Image"
+      - "SQLite"
+    links:
+      - type: "Try now"
+        href: "https://snipkoi.remiel.in"
+        icon: "Globe"
+    image: "/projects/snipkoi.jpg"
+    video: "/videos/snipkoi.mp4"
+
   - title: "lazyfill"
     href: "https://github.com/JaswanthRemiel/lazyfill"
     dates: "November 2026 - Present"
@@ -41,24 +59,6 @@ projects:
         icon: "Github"    
     image: "/projects/lazyfill.jpg"
     video: "/videos/lazyfill.mp4"
-
-  - title: "snipkoi"
-    href: "https://snipkoi.remiel.in"
-    dates: "December 2026 - Present"
-    active: true
-    description: "A Mac menu bar app that keeps everything you copy, snips and marks up any part of your screen, grabs the text in it, and turns recordings into finished videos. Written in Swift, and your clips never leave your Mac."
-    technologies:
-      - "Swift"
-      - "SwiftUI"
-      - "ScreenCaptureKit"
-      - "Core Image"
-      - "SQLite"
-    links:
-      - type: "Demo"
-        href: "https://snipkoi.remiel.in"
-        icon: "Globe"
-    image: "/projects/snipkoi.jpg"
-    video: "/videos/snipkoi.mp4"
 
   - title: "remicache"
     href: "https://github.com/jaswanthremiel/remicache"
