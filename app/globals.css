@@ -72,6 +72,13 @@ main {
   column-gap: 40px;
 }
 
+/* As wide as the name column, gap and content below it, so the theme button lines up
+   with the content's right edge on any screen. */
+.intro {
+  position: relative;
+  max-width: calc(168px + 40px + 1280px);
+}
+
 /* Bio on the left, contact pushed out to the right edge of the content column
    so the intro uses the full width instead of crowding the left. */
 .copy {
@@ -764,8 +771,8 @@ a:hover .arrow,
 
 .theme-toggle {
   position: absolute;
-  top: 18px;
-  right: 64px;
+  top: -4px; /* cancels the padding: level with the name */
+  right: 0;
   padding: 4px 0;
   border: 0;
   background: none;
@@ -799,12 +806,6 @@ a:hover .arrow,
 @media (max-width: 720px) {
   main {
     padding: 36px 20px 0;
-  }
-
-  /* level with the name */
-  .theme-toggle {
-    top: 32px;
-    right: 20px;
   }
 
   .intro,

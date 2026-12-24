@@ -179,10 +179,10 @@ export default function Home() {
 
   return (
     <div className="page">
-      <ThemeToggle />
       <main>
         <div className="intro">
           <h1>{profile.name}</h1>
+          <ThemeToggle />
           <div className="copy">
             <p className="headline">{profile.headline}</p>
             <div className="bio">
