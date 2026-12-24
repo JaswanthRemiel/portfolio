@@ -44,11 +44,27 @@ export default function ThemeToggle() {
     } catch {} // storage blocked: the switch just isn't remembered
   }
 
+  // Phones show the icon, wider screens the word (which stays the accessible name).
   // CSS shows the label of the theme you'd switch to, so no state is needed.
   return (
     <button type="button" className="theme-toggle" onClick={toggle}>
-      <span className="to-winter">winter</span>
-      <span className="to-spring">spring</span>
+      <span className="to-winter">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {[0, 60, 120, 180, 240, 300].map((a) => (
+            <path key={a} d="M12 12V2.5M9 4l3 3 3-3" transform={`rotate(${a} 12 12)`} />
+          ))}
+        </svg>
+        <span className="label">winter</span>
+      </span>
+      <span className="to-spring">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.5" />
+          {[0, 60, 120, 180, 240, 300].map((a) => (
+            <circle key={a} cx="12" cy="5.5" r="3" transform={`rotate(${a} 12 12)`} />
+          ))}
+        </svg>
+        <span className="label">spring</span>
+      </span>
     </button>
   );
 }

@@ -783,6 +783,17 @@ a:hover .arrow,
   transition: color 0.15s ease;
 }
 
+.theme-toggle svg {
+  display: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .theme-toggle:hover {
   color: var(--fg);
 }
@@ -826,6 +837,25 @@ a:hover .arrow,
     flex-flow: row wrap;
     gap: 4px 16px;
     margin-top: 20px;
+  }
+
+  /* An icon in a 44px touch target, centred on the name's line and flush right. */
+  .theme-toggle {
+    top: calc(0.775em - 22px);
+    right: -12px;
+    padding: 12px;
+  }
+
+  .theme-toggle svg {
+    display: block;
+  }
+
+  .theme-toggle .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   /* No margins to snow in here: the text runs nearly edge to edge. */
