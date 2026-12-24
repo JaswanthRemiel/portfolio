@@ -1,10 +1,9 @@
 :root {
   --bg: #1652d8;
   --fg: #ffffff;
-  --muted: rgba(255, 255, 255, 0.68);
+  --muted: rgba(255, 255, 255, 0.78);
   --rule: rgba(255, 255, 255, 0.42);
   --hair: rgba(255, 255, 255, 0.22);
-  --accent: #ff7a66;
   --tile: rgba(255, 255, 255, 0.045);
   --tile-hover: rgba(255, 255, 255, 0.08);
   --grain: 0.2;
@@ -33,7 +32,6 @@ body {
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.55;
-  letter-spacing: -0.01em;
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.5s ease, color 0.5s ease;
@@ -85,6 +83,24 @@ main {
   max-width: 1280px;
 }
 
+.headline {
+  grid-column: 1 / -1;
+  margin: 0 0 32px;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+/* Optically level the name with the headline's first line. */
+@media (min-width: 721px) {
+  .headline {
+    margin-top: -8px;
+  }
+}
+
 .bio {
   line-height: 1.65;
 }
@@ -94,7 +110,7 @@ main {
    (and no line ends on a lone opening word like "I'm"). The paragraph gap is
    about half a line, so paragraphs read as one bio rather than separate notes. */
 .bio p {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   text-wrap: balance;
 }
 
@@ -209,7 +225,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .menu button {
@@ -225,18 +241,27 @@ a:hover {
   transition: color 0.15s ease;
 }
 
-/* a small dash in the gutter marks the open section */
+/* A flower picked from the garden painting marks the open section, a different one
+   each. The painting is drawn small (90px of it fills the 20px box); --pick is the flower's x y in it. */
 .menu button::before {
   content: "";
   position: absolute;
-  left: -16px;
-  top: 50%;
-  width: 8px;
-  height: 1px;
-  background: currentColor;
+  left: -28px;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  background: var(--flowers) no-repeat;
+  background-size: calc(5059px / 4.5) calc(300px / 4.5);
+  background-position: var(--pick);
   opacity: 0;
   transition: opacity 0.2s ease;
 }
+
+.menu button:nth-child(1) { --pick: calc(-85px / 4.5) calc(-62px / 4.5); }
+.menu button:nth-child(2) { --pick: calc(-848px / 4.5) calc(-66px / 4.5); }
+.menu button:nth-child(3) { --pick: calc(-1006px / 4.5) calc(-62px / 4.5); }
+.menu button:nth-child(4) { --pick: calc(-1102px / 4.5) calc(-65px / 4.5); }
+.menu button:nth-child(5) { --pick: calc(-1191px / 4.5) calc(-71px / 4.5); }
 
 .menu button:hover {
   color: var(--fg);
@@ -271,7 +296,7 @@ a:hover {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 @media (min-width: 1360px) {
@@ -293,21 +318,17 @@ a.card {
 }
 
 .post h3 {
-  display: -webkit-box;
-  margin-bottom: 10px;
-  overflow: hidden;
+  margin-bottom: 12px;
   line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  text-wrap: pretty;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  padding: 6px;
+  padding: 8px;
   border: 1px solid var(--hair);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--tile);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -319,7 +340,7 @@ a.card {
 
 .frame {
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 4px;
   aspect-ratio: 16 / 9;
 }
 
@@ -329,7 +350,6 @@ a.card {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.5s ease;
 }
 
 /* Project clips: the poster sits underneath and the video fades in over it once
@@ -347,26 +367,22 @@ a.card {
 
 .video video {
   opacity: 0;
-  transition: opacity 0.3s ease, transform 0.5s ease;
+  transition: opacity 0.3s ease;
 }
 
 .video video[data-ready="true"] {
   opacity: 1;
 }
 
-.card:hover .poster {
-  transform: scale(1.03);
-}
-
 .card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 10px 6px 4px;
+  padding: 12px 8px 4px;
 }
 
 .card .desc {
-  margin: 6px 0 10px;
+  margin: 8px 0 12px;
   font-size: 14px;
   line-height: 1.55;
   opacity: 0.86;
@@ -376,7 +392,7 @@ a.card {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   margin-top: auto;
 }
 
@@ -389,8 +405,39 @@ a.card {
 .card-foot .links {
   flex: none;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 4px 16px;
   font-size: 14px;
+}
+
+/* The lead project: full width, with the clip beside larger copy when there is room. */
+.projects > li:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1101px) {
+  .projects > li:first-child {
+    flex-direction: row;
+  }
+
+  .projects > li:first-child .frame {
+    flex: 0 0 60%;
+    align-self: center;
+  }
+
+  .projects > li:first-child .card-body {
+    padding: 16px 16px 12px 24px;
+  }
+
+  .projects > li:first-child h3 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .projects > li:first-child .desc {
+    margin: 16px 0;
+    font-size: 16px;
+  }
 }
 
 /* External-link arrow: sits on the text's x-height and nudges up-right on hover. */
@@ -434,7 +481,7 @@ a:hover .arrow,
 
 .year > ul {
   border-left: 1px solid var(--hair);
-  padding-left: 22px;
+  padding-left: 24px;
 }
 
 .year li {
@@ -443,13 +490,13 @@ a:hover .arrow,
   grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
   align-items: start;
   gap: 12px 40px;
-  padding-bottom: 28px;
+  padding-bottom: 32px;
 }
 
 .year li::before {
   content: "";
   position: absolute;
-  left: -25.5px;
+  left: -27.5px;
   top: 9px;
   width: 6px;
   height: 6px;
@@ -457,12 +504,17 @@ a:hover .arrow,
   background: var(--fg);
 }
 
+/* Dates always sit under the title, however long it is. */
+.year li .row {
+  flex-direction: column;
+}
+
 .year li p {
-  margin: 4px 0 0;
+  margin: 8px 0 0;
 }
 
 .year li p + p {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .photos {
@@ -497,18 +549,18 @@ a:hover .arrow,
 .papers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .papers li {
-  padding: 18px 20px;
+  padding: 20px;
   border: 1px solid var(--hair);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--tile);
 }
 
 .papers h3 {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .papers .num {
@@ -516,7 +568,7 @@ a:hover .arrow,
 }
 
 .papers p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
 }
 
 .papers p:not(.meta) {
@@ -530,7 +582,7 @@ a:hover .arrow,
 .certs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 .cert {
@@ -538,9 +590,9 @@ a:hover .arrow,
   align-items: center;
   gap: 12px;
   height: 100%;
-  padding: 10px 12px;
+  padding: 12px;
   border: 1px solid var(--hair);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--tile);
   text-decoration: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -672,42 +724,36 @@ a:hover .arrow,
 
 /* ---------- Winter theme ---------- */
 
-/* Two sheets of snow: small flakes behind the text, a few larger ones in front.
-   Every tile is 800px tall and falls exactly 800px, so the loop has no seam; the
-   uneven widths keep the flakes from lining up in a grid. */
+/* Snow falls over the garden and down the page margins, never across the text,
+   where flakes read as stray punctuation. Tiles are 200px tall and fall 800px, so the
+   loop has no seam; the uneven widths keep the flakes from lining up in a grid. */
 [data-theme="winter"] body::after,
-[data-theme="winter"]::after {
+[data-theme="winter"] .bed::after {
   content: "";
   position: fixed;
   inset: -800px 0 0;
   pointer-events: none;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(circle at 30px 20px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 210px 55px, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 120px 90px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 310px 125px, #fff 2px, transparent 3px),
+    radial-gradient(circle at 60px 155px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 250px 185px, #fff 1.5px, transparent 2.5px);
+  background-size: 390px 200px, 530px 200px, 310px 200px, 670px 200px, 430px 200px, 570px 200px;
   animation: snow 40s linear infinite;
 }
 
+/* The margins: outside main's padding, and past its widest content on big screens. */
 [data-theme="winter"] body::after {
   z-index: 0;
-  opacity: 0.55;
-  background-image:
-    radial-gradient(circle at 30px 60px, #fff 1px, transparent 2px),
-    radial-gradient(circle at 210px 130px, #fff 1.5px, transparent 2.5px),
-    radial-gradient(circle at 340px 220px, #fff 1px, transparent 2px),
-    radial-gradient(circle at 120px 310px, #fff 1.5px, transparent 2.5px),
-    radial-gradient(circle at 270px 420px, #fff 1px, transparent 2px),
-    radial-gradient(circle at 60px 510px, #fff 1px, transparent 2px),
-    radial-gradient(circle at 370px 590px, #fff 1.5px, transparent 2.5px),
-    radial-gradient(circle at 170px 700px, #fff 1px, transparent 2px);
-  background-size: 390px 800px, 530px 800px, 610px 800px, 470px 800px, 710px 800px, 430px 800px, 670px 800px, 570px 800px;
+  -webkit-mask-image: linear-gradient(to right, #000 24px, transparent 48px, transparent min(100% - 48px, 1560px), #000 min(100% - 24px, 1600px));
+  mask-image: linear-gradient(to right, #000 24px, transparent 48px, transparent min(100% - 48px, 1560px), #000 min(100% - 24px, 1600px));
 }
 
-[data-theme="winter"]::after {
-  z-index: 4;
-  opacity: 0.7;
-  background-image:
-    radial-gradient(circle at 90px 170px, #fff 2px, transparent 3.5px),
-    radial-gradient(circle at 310px 380px, #fff 2.5px, transparent 4px),
-    radial-gradient(circle at 180px 640px, #fff 2px, transparent 3.5px);
-  background-size: 630px 800px, 890px 800px, 740px 800px;
-  animation-duration: 22s;
+[data-theme="winter"] .bed::after {
+  position: absolute;
 }
 
 @keyframes snow {
@@ -741,7 +787,7 @@ a:hover .arrow,
 
 @media (prefers-reduced-motion: reduce) {
   [data-theme="winter"] body::after,
-  [data-theme="winter"]::after,
+  [data-theme="winter"] .bed::after,
   .sway,
   .panel:not([hidden]) {
     animation: none;
@@ -764,11 +810,26 @@ a:hover .arrow,
   .intro,
   .sections {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 22px;
+    row-gap: 16px;
   }
 
   .sections {
-    margin-top: 52px;
+    margin-top: 32px;
+  }
+
+  .headline {
+    margin-bottom: 20px;
+  }
+
+  .copy footer {
+    flex-flow: row wrap;
+    gap: 4px 16px;
+    margin-top: 20px;
+  }
+
+  /* No margins to snow in here: the text runs nearly edge to edge. */
+  [data-theme="winter"] body::after {
+    display: none;
   }
 
   /* The side menu becomes one row of pills that scrolls sideways, running to the

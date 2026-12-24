@@ -23,10 +23,10 @@ function Arrow() {
   );
 }
 
-// Projects: poster cards with the full description in small type.
+// Projects: poster cards; CSS shows the first one large, as the lead.
 function Projects({ projects }: Pick<Content, "projects">) {
   return (
-    <ul className="cards">
+    <ul className="cards projects">
       {projects.map((p) => (
         <li key={p.name} className="card">
           {p.video ? (
@@ -184,6 +184,7 @@ export default function Home() {
         <div className="intro">
           <h1>{profile.name}</h1>
           <div className="copy">
+            <p className="headline">{profile.headline}</p>
             <div className="bio">
               {bio.map((para, i) => (
                 <p key={i}>

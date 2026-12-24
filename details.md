@@ -6,6 +6,7 @@
 profile:
   name: "Remiel"
   title: "Remiel, Software Engineer"
+  headline: "I build for the web,\nand judge it for Awwwards" # \n is a line break
   description: "Software engineer building things for the web. Design-obsessed, full-stack, dabbling in ML."
   email: "work.remiel@gmail.com"
   resume: "https://drive.google.com/file/d/1hOtzjtt34a7LyY5NpjGxLxstWhnO4DXI/view"
@@ -17,6 +18,7 @@ profile:
     - label: "x"
       href: "https://twitter.com/jaswanthremiel"
 
+# The first project is shown large, as the lead; the rest sit in a row below it.
 projects:
   - title: "lazyfill"
     href: "https://github.com/JaswanthRemiel/lazyfill"
@@ -78,10 +80,10 @@ projects:
     href: "https://github.com/JaswanthRemiel/itsGOtime"
     dates: "November 2025 - Present"
     active: true
-    description: "A lightweight, efficient uptime monitoring system built with Go and HTML. Monitor your websites, APIs, and services with automated checks, historical tracking, and a beautiful status page, all powered by GitHub Actions and GitHub Pages."
+    description: "An uptime monitor built with Go and HTML. Checks your websites, APIs and services automatically, keeps the history, and publishes a status page, all on GitHub Actions and GitHub Pages."
     technologies:
-      - "GO"
-      - "Github Actions"
+      - "Go"
+      - "GitHub Actions"
       - "go/context"
       - "io/ioutil"
       - "net/http"
@@ -99,12 +101,12 @@ projects:
     href: "https://github.com/JaswanthRemiel/TrackCode"
     dates: "June 2026 - Present"
     active: true
-    description: "TrackCode helps you master LeetCode problems by organizing questions by company, tracking your daily streaks, and generating personalized study plans. With its intuitive interface and smart analytics, you'll be fully prepared for your next technical interview in no time."
+    description: "LeetCode practice, organized for interviews. Groups questions by company, tracks your daily streak, and generates a study plan for you."
     technologies:
       - "Next.js"
-      - "Typescript"
+      - "TypeScript"
       - "Firebase"
-      - "Shadcn UI"
+      - "shadcn/ui"
     links:
       - type: "Demo"
         href: "https://trackcode.remiel.in/"

@@ -12,6 +12,8 @@ export type Link = { label: string; href: string };
 export type Profile = {
   name: string;
   title: string;
+  /** The large line at the top of the page. */
+  headline: string;
   description: string;
   email: string;
   resume: string;
