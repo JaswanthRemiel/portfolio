@@ -38,6 +38,22 @@ projects:
     image: "/projects/snipkoi.jpg"
     video: "/videos/snipkoi.mp4"
 
+  - title: "photola"
+    href: "https://photola.remiel.in"
+    dates: "December 2026 - Present"
+    active: true
+    description: "A native Mac app, now being built, that brings your Photos library, folders, drives, SD cards and cloud folders into one gallery without importing anything. Search is designed to run entirely on your Mac."
+    technologies:
+      - "Swift"
+      - "SwiftUI"
+      - "AppKit"
+    links:
+      - type: "Coming soon"
+        href: "https://photola.remiel.in"
+        icon: "Globe"
+    image: "/projects/photola.jpg"
+    video: "/videos/photola.mp4"
+
   - title: "lazyfill"
     href: "https://github.com/JaswanthRemiel/lazyfill"
     dates: "November 2026 - Present"
